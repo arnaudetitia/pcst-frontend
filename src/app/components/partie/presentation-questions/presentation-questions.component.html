@@ -1,0 +1,18 @@
+<div class="presentation-questions-component">
+  <mat-grid-list cols="2" rowHeight="20vh" gutterSize="-1vh">
+    @for (question of questions; track question; let indexQuestion = $index) {
+      <mat-grid-tile class="bloc-mot-indice">
+        <champ-label [text]="question.motIndice" [ratio]="7"></champ-label>
+        @if (indexQuestion >= indexMinMotRevele()) {
+          <champ-label
+            class="cache-mot-indice"
+            animate.leave="cache-mot-indice-disparait"
+            [text]="' '"
+            [colorFill]="'grey'"
+            [ratio]="7"
+          ></champ-label>
+        }
+      </mat-grid-tile>
+    }
+  </mat-grid-list>
+</div>
