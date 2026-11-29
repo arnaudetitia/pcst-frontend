@@ -1,0 +1,14 @@
+<div class="choix-questions-component">
+  <champ-label [text]="message()" [ratio]="30"></champ-label>
+  <mat-grid-list cols="2" rowHeight="19vh" gutterSize="-1vh">
+    @for (question of questions; track question; let indexQuestion = $index) {
+      <mat-grid-tile>
+        <champ-button
+          [text]="question.motIndice"
+          [ratio]="7"
+          (click)="selectionnerQuestion(question)"
+        ></champ-button>
+      </mat-grid-tile>
+    }
+  </mat-grid-list>
+</div>
