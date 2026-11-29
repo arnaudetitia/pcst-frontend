@@ -1,0 +1,35 @@
+.presentation-questions-component {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  bloc-mot-indice {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  champ-label {
+    width: 40vw;
+
+    &.cache-mot-indice {
+      position: absolute;
+    }
+
+    &.cache-mot-indice-disparait {
+      animation: disparition-bas-vers-haut 400ms linear forwards;
+    }
+  }
+}
+
+@keyframes disparition-bas-vers-haut {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
