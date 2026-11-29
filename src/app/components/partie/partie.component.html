@@ -1,3 +1,10 @@
 <div class="partie-container">
-  <presentation-questions [questions]="allQuestionsPartie()"></presentation-questions>
+  @switch (currentEtatPartie()) {
+    @case (EtatPartie.PRESENTATION_QUESTIONS) {
+      <presentation-questions [questions]="allQuestionsPartie()"></presentation-questions>
+    }
+    @case (EtatPartie.CHOIX_QUESTIONS) {
+      <choix-questions [questions]="allQuestionsPartie()"></choix-questions>
+    }
+  }
 </div>

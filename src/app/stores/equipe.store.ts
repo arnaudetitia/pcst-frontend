@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { effect, Injectable, signal } from '@angular/core';
 import { BehaviorSubject, combineLatest, of, take, tap } from 'rxjs';
 import { ResultatManche } from '../models/resultat-manches.model';
 
@@ -12,15 +12,24 @@ export class EquipeStore {
   equipeEnJeuSource = new BehaviorSubject<string>('');
   equipeEnJeu$ = this.equipeEnJeuSource.asObservable();
 
-  constructor() {}
+  equipeList: string[] = [];
+
+  indexEquipeEnJeu = signal<number>(0);
+
+  constructor() {
+    effect(() => {
+      this.equipeEnJeuSource.next(this.equipeList[this.indexEquipeEnJeu()]);
+    });
+  }
 
   initScores(equipes: string[]) {
+    this.equipeList = equipes;
     const initialResultatsEquipes = new Map();
     equipes.forEach((equipe) => {
       initialResultatsEquipes.set(equipe, Array(5).fill(null));
     });
     this.resultatsManchesEquipesSubject.next(initialResultatsEquipes);
-    this.equipeEnJeuSource.next(equipes[0]);
+    this.equipeEnJeuSource.next(equipes[this.indexEquipeEnJeu()]);
   }
 
   setScore(points: number, ecart: number) {
@@ -44,5 +53,9 @@ export class EquipeStore {
         }),
       )
       .subscribe();
+  }
+
+  changerEquipeEnjeu() {
+    this.indexEquipeEnJeu.update((value) => (value + 1) % 2);
   }
 }
