@@ -6,5 +6,8 @@
     @case (EtatPartie.CHOIX_QUESTIONS) {
       <choix-questions [questions]="allQuestionsPartie()"></choix-questions>
     }
+    @case (EtatPartie.QUESTION) {
+      <affichage-question></affichage-question>
+    }
   }
 </div>

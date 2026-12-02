@@ -7,10 +7,12 @@ import { PresentationQuestionsComponent } from './presentation-questions/present
 import { EtatPartie } from '../../models/enums/etat-partie.enum';
 import { PartieOrchestrator } from '../../orchestrators/partie.orchestrator';
 import { ChoixQuestionsComponent } from './choix-questions/choix-questions.component';
+import { QuestionStore } from '../../stores/question.store';
+import { AffichageQuestionComponent } from './affichage-question/affichage-question.component';
 
 @Component({
   selector: 'app-partie.component',
-  imports: [PresentationQuestionsComponent, ChoixQuestionsComponent],
+  imports: [PresentationQuestionsComponent, ChoixQuestionsComponent, AffichageQuestionComponent],
   templateUrl: './partie.component.html',
   styleUrl: './partie.component.scss',
 })
@@ -22,6 +24,7 @@ export class PartieComponent implements OnInit {
     private partieService: PartieService,
     private partieStore: PartieStore,
     private partieOrchestrator: PartieOrchestrator,
+    private questionStore: QuestionStore,
   ) {}
 
   ngOnInit(): void {
@@ -32,6 +35,7 @@ export class PartieComponent implements OnInit {
         }),
         tap((questions) => {
           this.allQuestionsPartie.set(questions);
+          this.questionStore.initEtatQuestionJouee(questions);
         }),
       )
       .subscribe();

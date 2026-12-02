@@ -1,0 +1,16 @@
+<div class="champ-reponse-container">
+  <div
+    class="display-reponse"
+    [ngClass]="{
+      selected: selected,
+      verified: verified,
+      'question-perdue': questionPerdue,
+      'bonne-reponse': bonneReponseShow,
+    }"
+  >
+    {{ reponse }}
+  </div>
+  @if (covered) {
+    <div class="cache-reponse" animate.leave="cache-reponse-disparait"></div>
+  }
+</div>

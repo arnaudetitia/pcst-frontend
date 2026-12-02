@@ -1,0 +1,20 @@
+<div class="affichage-question-container">
+  <champ-label [text]="currentQuestion().question" [ratio]="20" [fontSize]="30"></champ-label>
+  @for (reponse of reversedReponses(); track reponse; let i = $index) {
+    @let indexReponse = 10 - i;
+    <champ-reponse
+      [reponse]="reponse"
+      [covered]="indexMaxReponseRevelee() < indexReponse"
+      [selected]="indexReponse === indexReponseSelected()"
+      [verified]="indexMaxVerifie() > indexReponse"
+      [questionPerdue]="
+        ['DEPASSEE', 'DEPASSEE_REPONSE_REVELEE'].includes(currentEtatQuestion()) &&
+        indexShowQuestionPerdue() < indexReponse
+      "
+      [bonneReponseShow]="
+        currentEtatQuestion() === 'DEPASSEE_REPONSE_REVELEE' &&
+        reponse === currentQuestion().bonneReponse
+      "
+    ></champ-reponse>
+  }
+</div>
