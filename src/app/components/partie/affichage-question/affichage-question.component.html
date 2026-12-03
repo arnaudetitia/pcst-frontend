@@ -15,6 +15,10 @@
         currentEtatQuestion() === 'DEPASSEE_REPONSE_REVELEE' &&
         reponse === currentQuestion().bonneReponse
       "
+      [questionExacte]="
+        currentEtatQuestion() === 'REPONSE_EXACTE_DONNEE' &&
+        indexShowQuestionExact() >= indexReponse
+      "
     ></champ-reponse>
   }
 </div>

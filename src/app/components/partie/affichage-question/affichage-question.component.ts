@@ -39,6 +39,7 @@ export class AffichageQuestionComponent implements OnInit {
   });
 
   indexShowQuestionPerdue = signal<number>(-1);
+  indexShowQuestionExact = signal<number>(0);
 
   constructor(
     private partieOrchestrator: PartieOrchestrator,
@@ -58,6 +59,7 @@ export class AffichageQuestionComponent implements OnInit {
     this.questionOrchestrator.etatQuestion$
       .pipe(
         tap((etatQuestion) => {
+          console.log(etatQuestion);
           this.currentEtatQuestion.set(etatQuestion);
           let indexReponseSelectedNumber = 0;
           switch (this.currentEtatQuestion()) {
@@ -102,6 +104,19 @@ export class AffichageQuestionComponent implements OnInit {
                 }, delai);
               }
               break;
+            case EtatQuestion.REPONSE_EXACTE_DONNEE:
+              if (this.indexReponseSelected() !== null) {
+                indexReponseSelectedNumber = this.indexReponseSelected() as number;
+              }
+              for (let i = 0; i < indexReponseSelectedNumber; i++) {
+                setTimeout(
+                  () => {
+                    this.indexShowQuestionExact.update((value) => value + 1);
+                  },
+                  2000 + i * 100,
+                );
+              }
+              break;
           }
         }),
       )
@@ -134,12 +149,15 @@ export class AffichageQuestionComponent implements OnInit {
             this.questionOrchestrator.passerEtatSuivant();
             break;
           case EtatQuestion.NON_DEPASSEE:
+            console.log(this.reponseDonnee());
+            console.log(this.currentQuestion().bonneReponse);
             if (this.reponseDonnee() === this.currentQuestion().bonneReponse) {
               this.questionOrchestrator.setEtatQuestion(EtatQuestion.REPONSE_EXACTE_DONNEE);
             } else {
               this.questionOrchestrator.setEtatQuestion(EtatQuestion.REPONSE_NON_EXACTE_DONNEE);
             }
             break;
+
           case EtatQuestion.REPONSE_NON_EXACTE_DONNEE:
             break;
         }

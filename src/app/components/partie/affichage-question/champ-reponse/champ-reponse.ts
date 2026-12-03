@@ -19,4 +19,6 @@ export class ChampReponse {
   @Input() questionPerdue: boolean = false;
 
   @Input() bonneReponseShow: boolean = false;
+
+  @Input() questionExacte: boolean = false;
 }
