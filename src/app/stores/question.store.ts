@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Question } from '../models/question.model';
+import { PartieOrchestrator } from '../orchestrators/partie.orchestrator';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +15,8 @@ export class QuestionStore {
   questionChoisieSource = new BehaviorSubject<Question>({} as Question);
   questionChoisie$ = this.questionChoisieSource.asObservable();
 
+  constructor(private partieOrchestrator: PartieOrchestrator) {}
+
   initEtatQuestionJouee(questionList: Question[]) {
     questionList.forEach((_, indexQuestion) => {
       this.etatQuestionJoueeMap.set(indexQuestion + 1, false);
@@ -25,5 +28,8 @@ export class QuestionStore {
     this.questionChoisieSource.next(question);
     this.etatQuestionJoueeMap.set(indexQuestion, true);
     this.etatQuestionJoueeSource.next(this.etatQuestionJoueeMap);
+
+    const allQuestionsJouees = [...this.etatQuestionJoueeMap.values()].every((jouee) => jouee);
+    this.partieOrchestrator.setPartieTerminee(allQuestionsJouees);
   }
 }

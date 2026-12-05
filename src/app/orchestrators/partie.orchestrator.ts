@@ -11,7 +11,9 @@ export class PartieOrchestrator {
   private etatPartieSouce = new Subject<EtatPartie>();
   etatPartie$ = this.etatPartieSouce.asObservable();
 
-  passerEtatSuivant(finPartie: boolean = false) {
+  partieTerminee: boolean = false;
+
+  passerEtatSuivant() {
     switch (this.etatPartie) {
       case EtatPartie.PRESENTATION_QUESTIONS:
         this.etatPartie = EtatPartie.CHOIX_QUESTIONS;
@@ -20,7 +22,7 @@ export class PartieOrchestrator {
         this.etatPartie = EtatPartie.QUESTION;
         break;
       case EtatPartie.QUESTION:
-        if (finPartie) {
+        if (this.partieTerminee) {
           this.etatPartie = EtatPartie.SCORES;
         } else {
           this.etatPartie = EtatPartie.CHOIX_QUESTIONS;
@@ -28,5 +30,9 @@ export class PartieOrchestrator {
         break;
     }
     this.etatPartieSouce.next(this.etatPartie);
+  }
+
+  setPartieTerminee(partieTerminee: boolean) {
+    this.partieTerminee = partieTerminee;
   }
 }

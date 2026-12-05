@@ -1,12 +1,11 @@
 import { effect, Injectable, signal } from '@angular/core';
 import { BehaviorSubject, combineLatest, of, take, tap } from 'rxjs';
-import { ResultatManche } from '../models/resultat-manches.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EquipeStore {
-  resultatsManchesEquipesSubject = new BehaviorSubject<Map<string, ResultatManche[]>>(new Map());
+  resultatsManchesEquipesSubject = new BehaviorSubject<Map<string, number[]>>(new Map());
   resultatsManchesEquipes$ = this.resultatsManchesEquipesSubject.asObservable();
 
   equipeEnJeuSource = new BehaviorSubject<string>('');
@@ -32,7 +31,7 @@ export class EquipeStore {
     this.equipeEnJeuSource.next(equipes[this.indexEquipeEnJeu()]);
   }
 
-  setScore(points: number, ecart: number) {
+  setScore(points: number) {
     combineLatest([this.equipeEnJeu$, this.resultatsManchesEquipes$])
       .pipe(
         take(1),
@@ -44,7 +43,7 @@ export class EquipeStore {
             );
             if (indexToFill !== -1) {
               let newScoresEquipe = [...previousScoresEquipe];
-              newScoresEquipe[indexToFill] = { points, ecart };
+              newScoresEquipe[indexToFill] = points;
               const newMap = new Map(resultatMap);
               newMap.set(equipeEnJeu, newScoresEquipe);
               this.resultatsManchesEquipesSubject.next(newMap);
