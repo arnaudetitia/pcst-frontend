@@ -9,5 +9,8 @@
     @case (EtatPartie.QUESTION) {
       <affichage-question></affichage-question>
     }
+    @case (EtatPartie.SCORES) {
+      <scores-table [afficherVainqueur]="true"></scores-table>
+    }
   }
 </div>

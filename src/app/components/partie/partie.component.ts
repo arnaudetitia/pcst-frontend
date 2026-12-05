@@ -9,10 +9,16 @@ import { PartieOrchestrator } from '../../orchestrators/partie.orchestrator';
 import { ChoixQuestionsComponent } from './choix-questions/choix-questions.component';
 import { QuestionStore } from '../../stores/question.store';
 import { AffichageQuestionComponent } from './affichage-question/affichage-question.component';
+import { ScoresComponent } from '../../shared/scores/scores.component';
 
 @Component({
   selector: 'app-partie.component',
-  imports: [PresentationQuestionsComponent, ChoixQuestionsComponent, AffichageQuestionComponent],
+  imports: [
+    PresentationQuestionsComponent,
+    ChoixQuestionsComponent,
+    AffichageQuestionComponent,
+    ScoresComponent,
+  ],
   templateUrl: './partie.component.html',
   styleUrl: './partie.component.scss',
 })

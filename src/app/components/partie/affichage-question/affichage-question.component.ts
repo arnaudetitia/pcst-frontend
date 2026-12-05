@@ -8,6 +8,7 @@ import { CodeTouches } from '../../../models/code-touches.enum';
 import { PartieOrchestrator } from '../../../orchestrators/partie.orchestrator';
 import { QuestionOrchestrator } from '../../../orchestrators/question.orchestrator';
 import { EtatQuestion } from '../../../models/enums/etat-question.enum';
+import { EquipeStore } from '../../../stores/equipe.store';
 
 @Component({
   selector: 'affichage-question',
@@ -46,10 +47,13 @@ export class AffichageQuestionComponent implements OnInit {
   indexShowQuestionExact = signal<number>(0);
   indexShowQuestionNonExact = signal<number>(0);
 
+  scoreQuestion = signal<number>(0);
+
   constructor(
     private partieOrchestrator: PartieOrchestrator,
     private questionStore: QuestionStore,
     private questionOrchestrator: QuestionOrchestrator,
+    private equipeStore: EquipeStore,
   ) {}
 
   ngOnInit() {
@@ -63,6 +67,7 @@ export class AffichageQuestionComponent implements OnInit {
           this.indexShowQuestionPerdue.set(-1);
           this.indexShowQuestionExact.set(0);
           this.indexShowQuestionNonExact.set(0);
+          this.scoreQuestion.set(0);
           this.questionOrchestrator.setEtatQuestion(EtatQuestion.CHOIX_REPONSE);
         }),
       )
@@ -108,6 +113,7 @@ export class AffichageQuestionComponent implements OnInit {
                 indexReponseSelectedNumber = this.indexReponseSelected() as number;
               }
               this.indexShowQuestionPerdue.set(indexReponseSelectedNumber);
+              this.scoreQuestion.set(10);
               for (let i = indexReponseSelectedNumber; i > 0; i--) {
                 const delai = (indexReponseSelectedNumber - i + 1) * 100;
                 setTimeout(() => {
@@ -154,11 +160,11 @@ export class AffichageQuestionComponent implements OnInit {
           this.currentEtatQuestion() === EtatQuestion.REPONSE_NON_EXACTE_DONNEE
         ) {
           this.indexMaxReponseRevelee.update((value) => value + 1);
-          if (
-            this.derniereReponseRevele() === this.currentQuestion().bonneReponse &&
-            this.currentEtatQuestion() === EtatQuestion.REPONSE_NON_EXACTE_DONNEE
-          ) {
-            this.questionOrchestrator.passerEtatSuivant();
+          if (this.currentEtatQuestion() === EtatQuestion.REPONSE_NON_EXACTE_DONNEE) {
+            this.scoreQuestion.update((value) => value + 1);
+            if (this.derniereReponseRevele() === this.currentQuestion().bonneReponse) {
+              this.questionOrchestrator.passerEtatSuivant();
+            }
           }
         }
         break;
@@ -194,6 +200,8 @@ export class AffichageQuestionComponent implements OnInit {
             EtatQuestion.REPONSE_EXACTE_DONNEE,
           ].includes(this.currentEtatQuestion())
         ) {
+          this.equipeStore.setScore(this.scoreQuestion());
+          this.equipeStore.changerEquipeEnjeu();
           this.partieOrchestrator.passerEtatSuivant();
         }
 

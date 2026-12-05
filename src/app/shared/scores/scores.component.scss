@@ -1,0 +1,45 @@
+table {
+  border-collapse: collapse;
+
+  th,
+  tr,
+  td {
+    text-align: center;
+    font-family: 'Gadugi';
+    border: 1px solid black;
+    font-size: 3.5vh;
+  }
+
+  tr > td:not(:first-of-type):not(:last-of-type) {
+    color: white;
+    &.non-exacte {
+      background-color: red;
+    }
+
+    &.exacte {
+      background-color: #00a933;
+    }
+
+    &.depasse {
+      background-color: black;
+    }
+  }
+
+  th {
+    font-weight: bolder;
+  }
+}
+
+.equipe-gagnant-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 30vh;
+
+  champ-label {
+    width: 40vw;
+  }
+}
