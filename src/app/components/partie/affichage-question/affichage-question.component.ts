@@ -26,6 +26,10 @@ export class AffichageQuestionComponent implements OnInit {
 
   indexMaxReponseRevelee = signal<number>(0);
 
+  derniereReponseRevele = computed(() => {
+    return this.currentQuestion().reponses[this.indexMaxReponseRevelee() - 1];
+  });
+
   indexMaxVerifie = signal<number>(0);
 
   reponseAVerifier = computed(() => {
@@ -40,6 +44,7 @@ export class AffichageQuestionComponent implements OnInit {
 
   indexShowQuestionPerdue = signal<number>(-1);
   indexShowQuestionExact = signal<number>(0);
+  indexShowQuestionNonExact = signal<number>(0);
 
   constructor(
     private partieOrchestrator: PartieOrchestrator,
@@ -52,6 +57,12 @@ export class AffichageQuestionComponent implements OnInit {
       .pipe(
         tap((question) => {
           this.currentQuestion.set(question);
+          this.indexMaxReponseRevelee.set(0);
+          this.indexMaxVerifie.set(0);
+          this.indexReponseSelected.set(null);
+          this.indexShowQuestionPerdue.set(-1);
+          this.indexShowQuestionExact.set(0);
+          this.indexShowQuestionNonExact.set(0);
           this.questionOrchestrator.setEtatQuestion(EtatQuestion.CHOIX_REPONSE);
         }),
       )
@@ -117,6 +128,16 @@ export class AffichageQuestionComponent implements OnInit {
                 );
               }
               break;
+
+            case EtatQuestion.REPONSE_NON_EXACTE_DONNEE:
+              if (this.indexReponseSelected() !== null) {
+                indexReponseSelectedNumber = this.indexReponseSelected() as number;
+              }
+              setTimeout(
+                () => this.indexShowQuestionNonExact.set(indexReponseSelectedNumber),
+                2000,
+              );
+              break;
           }
         }),
       )
@@ -128,10 +149,17 @@ export class AffichageQuestionComponent implements OnInit {
     switch (event$.code) {
       case CodeTouches.keyUpCode:
         if (
-          !this.indexReponseSelected() ||
+          (!this.indexReponseSelected() &&
+            this.currentEtatQuestion() === EtatQuestion.CHOIX_REPONSE) ||
           this.currentEtatQuestion() === EtatQuestion.REPONSE_NON_EXACTE_DONNEE
         ) {
           this.indexMaxReponseRevelee.update((value) => value + 1);
+          if (
+            this.derniereReponseRevele() === this.currentQuestion().bonneReponse &&
+            this.currentEtatQuestion() === EtatQuestion.REPONSE_NON_EXACTE_DONNEE
+          ) {
+            this.questionOrchestrator.passerEtatSuivant();
+          }
         }
         break;
       case CodeTouches.spacebarCode:
@@ -149,16 +177,11 @@ export class AffichageQuestionComponent implements OnInit {
             this.questionOrchestrator.passerEtatSuivant();
             break;
           case EtatQuestion.NON_DEPASSEE:
-            console.log(this.reponseDonnee());
-            console.log(this.currentQuestion().bonneReponse);
             if (this.reponseDonnee() === this.currentQuestion().bonneReponse) {
               this.questionOrchestrator.setEtatQuestion(EtatQuestion.REPONSE_EXACTE_DONNEE);
             } else {
               this.questionOrchestrator.setEtatQuestion(EtatQuestion.REPONSE_NON_EXACTE_DONNEE);
             }
-            break;
-
-          case EtatQuestion.REPONSE_NON_EXACTE_DONNEE:
             break;
         }
 
@@ -170,8 +193,10 @@ export class AffichageQuestionComponent implements OnInit {
             EtatQuestion.REPONSE_REVELEE,
             EtatQuestion.REPONSE_EXACTE_DONNEE,
           ].includes(this.currentEtatQuestion())
-        )
+        ) {
           this.partieOrchestrator.passerEtatSuivant();
+        }
+
         break;
     }
   }

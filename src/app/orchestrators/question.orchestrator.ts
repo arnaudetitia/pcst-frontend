@@ -22,6 +22,9 @@ export class QuestionOrchestrator {
       case EtatQuestion.DEPASSEE:
         this.etatQuestion = EtatQuestion.DEPASSEE_REPONSE_REVELEE;
         break;
+      case EtatQuestion.REPONSE_NON_EXACTE_DONNEE:
+        this.etatQuestion = EtatQuestion.REPONSE_REVELEE;
+        break;
     }
     this.etatQuestionSource.next(this.etatQuestion);
   }

@@ -12,12 +12,16 @@
         indexShowQuestionPerdue() < indexReponse
       "
       [bonneReponseShow]="
-        currentEtatQuestion() === 'DEPASSEE_REPONSE_REVELEE' &&
+        ['DEPASSEE_REPONSE_REVELEE', 'REPONSE_REVELEE'].includes(currentEtatQuestion()) &&
         reponse === currentQuestion().bonneReponse
       "
       [questionExacte]="
         currentEtatQuestion() === 'REPONSE_EXACTE_DONNEE' &&
         indexShowQuestionExact() >= indexReponse
+      "
+      [questionNonExacte]="
+        ['REPONSE_NON_EXACTE_DONNEE', 'REPONSE_REVELEE'].includes(currentEtatQuestion()) &&
+        indexShowQuestionNonExact() >= indexReponse
       "
     ></champ-reponse>
   }

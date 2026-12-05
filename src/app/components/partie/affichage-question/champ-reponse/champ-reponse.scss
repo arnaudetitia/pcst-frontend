@@ -15,15 +15,22 @@
       background-color: purple;
     }
 
-    &.question-exacte {
+    &.question-exacte,
+    &.bonne-reponse {
       background-color: #00a933;
+    }
+
+    &.question-non-exacte {
+      background-color: red;
+
+      transition: background-color 1000ms ease;
     }
 
     &.question-perdue {
       background-color: black;
 
       &.bonne-reponse {
-        border-color: green;
+        border-color: #00a933;
       }
     }
   }

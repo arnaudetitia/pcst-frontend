@@ -29,7 +29,6 @@ export class ChoixQuestionsComponent implements OnInit {
     private partieOrchestrator: PartieOrchestrator,
     private equipeStore: EquipeStore,
     private questionStore: QuestionStore,
-    private questionOrchestrator: QuestionOrchestrator,
   ) {}
 
   ngOnInit() {
