@@ -4,8 +4,10 @@ import { MatGridListModule, MatGridTile } from '@angular/material/grid-list';
 import { ChampLabel } from '../../../shared/champ/champ-label/champ-label';
 import { ChampButton } from '../../../shared/champ/champ-button/champ-button';
 import { EquipeStore } from '../../../stores/equipe.store';
-import { tap } from 'rxjs';
+import { combineLatest, tap } from 'rxjs';
 import { PartieOrchestrator } from '../../../orchestrators/partie.orchestrator';
+import { QuestionStore } from '../../../stores/question.store';
+import { QuestionOrchestrator } from '../../../orchestrators/question.orchestrator';
 
 @Component({
   selector: 'choix-questions',
@@ -17,6 +19,8 @@ export class ChoixQuestionsComponent implements OnInit {
   @Input() questions: Question[] = [];
   equipeEnJeu = signal<string>('');
 
+  etatQuestionsJouees = signal<Map<number, boolean>>(new Map());
+
   message = computed(() => {
     return "L'equipe " + this.equipeEnJeu() + ' choisit sa question';
   });
@@ -24,19 +28,22 @@ export class ChoixQuestionsComponent implements OnInit {
   constructor(
     private partieOrchestrator: PartieOrchestrator,
     private equipeStore: EquipeStore,
+    private questionStore: QuestionStore,
   ) {}
 
   ngOnInit() {
-    this.equipeStore.equipeEnJeu$
+    combineLatest([this.equipeStore.equipeEnJeu$, this.questionStore.etatQuestionJouee$])
       .pipe(
-        tap((equipe) => {
+        tap(([equipe, etatQuestions]) => {
           this.equipeEnJeu.set(equipe);
+          this.etatQuestionsJouees.set(etatQuestions);
         }),
       )
       .subscribe();
   }
 
-  selectionnerQuestion(question: Question) {
+  selectionnerQuestion(question: Question, indexQuestion: number) {
+    this.questionStore.setQuestionJouee(question, indexQuestion);
     this.partieOrchestrator.passerEtatSuivant();
   }
 }

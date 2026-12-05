@@ -16,6 +16,8 @@ export class ChampLabel {
 
   @Input() inactivated: boolean = false;
 
+  @Input() fontSize = 50;
+
   handleClick(event: MouseEvent): void {
     if (this.inactivated) {
       event.stopPropagation();

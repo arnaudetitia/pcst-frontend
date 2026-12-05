@@ -6,7 +6,8 @@
         <champ-button
           [text]="question.motIndice"
           [ratio]="7"
-          (click)="selectionnerQuestion(question)"
+          [inactivated]="etatQuestionsJouees().get(indexQuestion + 1) || false"
+          (click)="selectionnerQuestion(question, indexQuestion + 1)"
         ></champ-button>
       </mat-grid-tile>
     }
