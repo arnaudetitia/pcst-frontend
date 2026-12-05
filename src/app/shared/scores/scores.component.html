@@ -1,0 +1,41 @@
+<table mat-table [dataSource]="scores()">
+  <ng-container matColumnDef="nomEquipe">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let scoreRow">{{ scoreRow.equipe }}</td>
+  </ng-container>
+
+  @for (indexManche of indexMancheArray; track indexManche) {
+    <ng-container [matColumnDef]="'manche-' + (indexManche + 1)">
+      <th mat-header-cell *matHeaderCellDef>Manche {{ indexManche + 1 }}</th>
+      <td
+        mat-cell
+        *matCellDef="let scoreRow"
+        [ngClass]="{
+          depasse:
+            scoreRow.resultatsManches[indexManche] && scoreRow.resultatsManches[indexManche] === 10,
+          exacte: scoreRow.resultatsManches[indexManche] === 0,
+          'non-exacte':
+            scoreRow.resultatsManches[indexManche] &&
+            scoreRow.resultatsManches[indexManche] > 0 &&
+            scoreRow.resultatsManches[indexManche] < 10,
+        }"
+      >
+        {{ scoreRow.resultatsManches[indexManche] ?? '-' }}
+      </td>
+    </ng-container>
+  }
+
+  <ng-container matColumnDef="total">
+    <th mat-header-cell *matHeaderCellDef>Total</th>
+    <td mat-cell *matCellDef="let scoreRow">{{ scoreRow.total }}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+</table>
+@if (afficherVainqueur) {
+  @let messageEquipeGagnant = "L'équipe " + equipeGagnante + ' a gagné';
+  <div class="equipe-gagnant-container">
+    <champ-label [text]="messageEquipeGagnant" [ratio]="10"></champ-label>
+  </div>
+}

@@ -1,0 +1,16 @@
+<div class="partie-container">
+  @switch (currentEtatPartie()) {
+    @case (EtatPartie.PRESENTATION_QUESTIONS) {
+      <presentation-questions [questions]="allQuestionsPartie()"></presentation-questions>
+    }
+    @case (EtatPartie.CHOIX_QUESTIONS) {
+      <choix-questions [questions]="allQuestionsPartie()"></choix-questions>
+    }
+    @case (EtatPartie.QUESTION) {
+      <affichage-question></affichage-question>
+    }
+    @case (EtatPartie.SCORES) {
+      <scores-table [afficherVainqueur]="true"></scores-table>
+    }
+  }
+</div>
