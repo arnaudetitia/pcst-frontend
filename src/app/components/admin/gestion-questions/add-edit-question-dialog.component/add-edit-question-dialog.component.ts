@@ -310,7 +310,7 @@ export class AddEditQuestionDialogComponent {
         newValuesSet.add(newValueGenerated);
       }
     });
-    const newValues = Array.from(newValuesSet).sort();
+    const newValues = Array.from(newValuesSet).sort((a, b) => a - b);
     this.reponsesForm.patchValue(
       newValues.map((value) => {
         return { value };
