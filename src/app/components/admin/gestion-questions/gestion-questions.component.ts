@@ -37,6 +37,9 @@ export class GestionQuestionsComponent implements OnInit {
 
   displayedColumns = ['question', 'reponses', 'action'];
 
+  nbTotalQuestions = signal<number>(0);
+  nbTotalAffichee = signal<number>(0);
+
   openAddEditQuestionDialog = inject(MatDialog);
   openImportDialog = inject(MatDialog);
 
@@ -77,6 +80,8 @@ export class GestionQuestionsComponent implements OnInit {
       .pipe(
         tap((questions) => {
           this.allQuestions().data = questions;
+          this.nbTotalQuestions.set(this.allQuestions().data.length);
+          this.nbTotalAffichee.set(this.allQuestions().data.length);
         }),
       )
       .subscribe();
@@ -188,5 +193,6 @@ export class GestionQuestionsComponent implements OnInit {
         break;
     }
     this.allQuestions().filter = JSON.stringify(this.filtre());
+    this.nbTotalAffichee.set(this.allQuestions().filteredData.length);
   }
 }
