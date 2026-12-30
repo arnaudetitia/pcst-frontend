@@ -135,6 +135,8 @@ export class GestionQuestionsComponent implements OnInit {
         tap((questionUpdated) => {
           if (questionUpdated) {
             this.allQuestions().data = questionUpdated;
+            this.nbTotalQuestions.set(this.allQuestions().data.length);
+            this.nbTotalAffichee.set(this.allQuestions().filteredData.length);
           }
         }),
       )
@@ -157,6 +159,8 @@ export class GestionQuestionsComponent implements OnInit {
         tap((questionUpdated) => {
           if (questionUpdated) {
             this.allQuestions().data = questionUpdated;
+            this.nbTotalQuestions.set(this.allQuestions().data.length);
+            this.nbTotalAffichee.set(this.allQuestions().filteredData.length);
           }
         }),
       )
@@ -175,6 +179,8 @@ export class GestionQuestionsComponent implements OnInit {
         tap((questionListUpdated) => {
           if (questionListUpdated) {
             this.allQuestions().data = questionListUpdated;
+            this.nbTotalQuestions.set(this.allQuestions().data.length);
+            this.nbTotalAffichee.set(this.allQuestions().filteredData.length);
           }
         }),
       )
